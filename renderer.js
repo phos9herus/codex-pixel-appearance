@@ -1956,9 +1956,16 @@ function pixelBuildCss(config, effective) {
       ${sidebar ? `background: ${sidebar} !important; backdrop-filter: blur(${effective.blur}px) saturate(1.12); -webkit-backdrop-filter: blur(${effective.blur}px) saturate(1.12);` : ""}
     }
     ${scope} [data-composer-surface-variant] {
-      ${composer ? `background: ${composer} !important; backdrop-filter: blur(${effective.blur}px) saturate(1.08); -webkit-backdrop-filter: blur(${effective.blur}px) saturate(1.08);` : ""}
+      ${composer ? `background: ${composer} !important; backdrop-filter: blur(${effective.blur}px) saturate(1.08); -webkit-backdrop-filter: blur(${effective.blur}px) saturate(1.08); --composer-layout-surface-fill: ${composer} !important; --composer-layout-surface-backdrop-filter: blur(${effective.blur}px) saturate(1.08) !important;` : ""}
       border-color: rgba(128, 128, 128, .22);
       box-shadow: 0 12px 36px rgba(0, 0, 0, .08), inset 0 1px 0 rgba(255, 255, 255, .24);
+    }
+    ${scope} [data-codex-composer-root][data-composer-placement="home"] [data-composer-surface-variant] {
+      background: transparent !important;
+      border-color: transparent !important;
+      box-shadow: none !important;
+      backdrop-filter: none !important;
+      -webkit-backdrop-filter: none !important;
     }
     ${scope} [data-codex-composer="true"] {
       background-color: transparent !important;

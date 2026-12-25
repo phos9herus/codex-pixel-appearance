@@ -78,6 +78,8 @@ test("generated CSS is scoped and keeps external image sources escaped", () => {
   const css = model.pixelBuildCss(config, effective);
   assert.match(css, /html\[data-codex-plus-ext-theme="codex-pixel-appearance"\]/u);
   assert.match(css, /\[data-composer-surface-variant\]/u);
+  assert.match(css, /--composer-layout-surface-fill:/u);
+  assert.match(css, /\[data-codex-composer-root\]\[data-composer-placement="home"\] \[data-composer-surface-variant\]/u);
   assert.match(css, /main\[data-codex-history-swipe-page="true"\]/u);
   assert.match(css, /main\[data-app-shell-main-surface\]/u);
   assert.match(css, /\[data-app-shell-surface-backing="true"\]/u);

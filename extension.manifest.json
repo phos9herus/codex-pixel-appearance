@@ -2,7 +2,7 @@
   "id": "codex-pixel-appearance",
   "name": "像素外观",
   "description": "把 DSH 像素外观主题迁移到 Codex：像素动画、响应光晕、静态背景、内容引导主题与界面材质。",
-  "version": "1.0.6",
+  "version": "1.0.7",
   "author": "codex-pixel-appearance contributors",
   "license": "MIT",
   "renderer": [

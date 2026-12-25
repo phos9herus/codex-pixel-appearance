@@ -4,7 +4,7 @@
     "codexpp": 1
   },
   "name": "像素外观",
-  "version": "1.0.6",
+  "version": "1.0.7",
   "description": "把 DSH 像素外观主题迁移到 Codex：像素动画、响应光晕、静态背景、内容引导主题与界面材质。",
   "renderer": [
     "renderer.js"
