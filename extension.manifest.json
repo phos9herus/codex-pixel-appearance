@@ -1,0 +1,299 @@
+{
+  "id": "codex-pixel-appearance",
+  "name": "像素外观",
+  "description": "把 DSH 像素外观主题迁移到 Codex：像素动画、响应光晕、静态背景、内容引导主题与界面材质。",
+  "version": "1.0.6",
+  "author": "codex-pixel-appearance contributors",
+  "license": "MIT",
+  "renderer": [
+    "renderer.js"
+  ],
+  "assets": [
+    "assets/static-default.svg"
+  ],
+  "preview": "assets/preview.png",
+  "screenshots": [
+    "assets/preview.png"
+  ],
+  "dsh": null,
+  "config": {
+    "theme": {
+      "type": "select",
+      "title": "主题 · 整体外观",
+      "description": "决定主画布使用原生外观、循环像素动画、响应交互、静态图片或内容引导效果。",
+      "default": "pixel",
+      "options": [
+        { "value": "native", "label": "原生" },
+        { "value": "pixel", "label": "像素动画" },
+        { "value": "response", "label": "响应交互" },
+        { "value": "static", "label": "静态图片" },
+        { "value": "review", "label": "内容回顾" }
+      ]
+    },
+    "palette": {
+      "type": "select",
+      "title": "主题 · 配色预设",
+      "description": "预设会覆盖自定义主色和背景色；需要手动配颜色时选择“自定义”。",
+      "default": "custom",
+      "options": [
+        { "value": "auto", "label": "跟随界面自动" },
+        { "value": "deepsea", "label": "深海蓝" },
+        { "value": "neon", "label": "霓虹青紫" },
+        { "value": "sunset", "label": "落日橙" },
+        { "value": "forest", "label": "森林绿" },
+        { "value": "paper", "label": "浅色纸张" },
+        { "value": "custom", "label": "自定义" }
+      ]
+    },
+    "mainColor": {
+      "type": "string",
+      "title": "主题 · 自定义主色",
+      "description": "仅在配色预设为“自定义”时使用。填写十六进制颜色，例如 #4D6BFE。",
+      "default": "#4D6BFE"
+    },
+    "backgroundColor": {
+      "type": "string",
+      "title": "主题 · 自定义背景色",
+      "description": "仅在配色预设为“自定义”时使用；留空会跟随 Codex 的深浅模式。",
+      "default": ""
+    },
+    "animation": {
+      "type": "select",
+      "title": "像素 · 动画内容",
+      "description": "用于“像素动画”主题；内容回顾主题会自动选择映射后的动画。",
+      "default": "ripple",
+      "options": [
+        { "value": "ripple", "label": "涟漪" },
+        { "value": "rain", "label": "像素雨" },
+        { "value": "aurora", "label": "极光" },
+        { "value": "pulse", "label": "脉冲" }
+      ]
+    },
+    "pixelSize": {
+      "type": "number",
+      "title": "像素 · 单块尺寸",
+      "description": "每个像素块的边长，单位为 CSS 像素；数值越大，图案越粗。",
+      "default": 10,
+      "min": 6,
+      "max": 32
+    },
+    "pixelStyle": {
+      "type": "select",
+      "title": "像素 · 形状",
+      "default": "square",
+      "options": [
+        { "value": "square", "label": "方形" },
+        { "value": "rounded", "label": "圆角" }
+      ]
+    },
+    "pixelRadius": {
+      "type": "number",
+      "title": "像素 · 圆角比例",
+      "description": "范围 0–0.5；只有形状为“圆角”时可见效果。",
+      "default": 0.25,
+      "min": 0,
+      "max": 0.5
+    },
+    "gradientMode": {
+      "type": "select",
+      "title": "渐变 · 启用方式",
+      "description": "只改变亮起像素的颜色，不会让背景铺满渐变。",
+      "default": "off",
+      "options": [
+        { "value": "off", "label": "关闭" },
+        { "value": "universal", "label": "所有目标统一渐变" },
+        { "value": "custom", "label": "按目标分别映射" }
+      ]
+    },
+    "gradientPreset": {
+      "type": "select",
+      "title": "渐变 · 颜色预设",
+      "default": "auto",
+      "options": [
+        { "value": "auto", "label": "根据主色自动生成" },
+        { "value": "neon", "label": "霓虹" },
+        { "value": "sunset", "label": "落日" },
+        { "value": "ice", "label": "冰蓝" },
+        { "value": "aurora", "label": "极光" },
+        { "value": "custom", "label": "自定义两端颜色" }
+      ]
+    },
+    "gradientFrom": {
+      "type": "string",
+      "title": "渐变 · 颜色 A",
+      "description": "渐变预设为“自定义两端颜色”时使用，填写十六进制颜色。",
+      "default": ""
+    },
+    "gradientTo": {
+      "type": "string",
+      "title": "渐变 · 颜色 B",
+      "description": "渐变预设为“自定义两端颜色”时使用，填写十六进制颜色。",
+      "default": ""
+    },
+    "gradientAngle": {
+      "type": "number",
+      "title": "渐变 · 方向角度",
+      "description": "统一渐变或按目标映射时使用，范围 0–360 度。",
+      "default": 135,
+      "min": 0,
+      "max": 360
+    },
+    "gradientStrength": {
+      "type": "number",
+      "title": "渐变 · 强度",
+      "description": "0 接近纯主色，1 完整呈现渐变的两种颜色。",
+      "default": 1,
+      "min": 0,
+      "max": 1
+    },
+    "responseRadius": {
+      "type": "number",
+      "title": "响应 · 光晕半径",
+      "description": "鼠标在画布内时光晕覆盖的半径，范围 40–400 像素。",
+      "default": 180,
+      "min": 40,
+      "max": 400
+    },
+    "haloStyle": {
+      "type": "select",
+      "title": "响应 · 光晕形态",
+      "default": "static",
+      "options": [
+        { "value": "static", "label": "静止大小" },
+        { "value": "dynamic", "label": "呼吸变化" }
+      ]
+    },
+    "trailStrength": {
+      "type": "number",
+      "title": "响应 · 鼠标尾迹",
+      "description": "0 为不保留尾迹，1 为最长保留时间。",
+      "default": 0,
+      "min": 0,
+      "max": 1
+    },
+    "composerWaveMode": {
+      "type": "select",
+      "title": "响应 · 输入波纹起点",
+      "default": "whole",
+      "options": [
+        { "value": "whole", "label": "整张输入框" },
+        { "value": "caret", "label": "输入光标" }
+      ]
+    },
+    "waveDamping": {
+      "type": "number",
+      "title": "响应 · 波纹衰减",
+      "description": "0 为传播到远处，1 为快速衰减消失。",
+      "default": 0,
+      "min": 0,
+      "max": 1
+    },
+    "reviewSubTheme": {
+      "type": "select",
+      "title": "回顾 · 内容副主题",
+      "description": "自动模式会根据当前会话内容在代码、调查、创作和讨论之间选择。",
+      "default": "auto",
+      "options": [
+        { "value": "auto", "label": "自动识别" },
+        { "value": "code", "label": "代码" },
+        { "value": "investigate", "label": "调查" },
+        { "value": "create", "label": "创作" },
+        { "value": "discuss", "label": "讨论" }
+      ]
+    },
+    "staticImage": {
+      "type": "string",
+      "title": "静态 · 图片地址",
+      "description": "支持内嵌图片 data URL 或 http(s) 地址；留空使用包内默认图片。远程地址会由页面直接加载。",
+      "default": ""
+    },
+    "staticBlur": {
+      "type": "number",
+      "title": "静态 · 图片模糊",
+      "default": 12,
+      "min": 0,
+      "max": 40
+    },
+    "staticDim": {
+      "type": "number",
+      "title": "静态 · 图片压暗",
+      "default": 0.2,
+      "min": 0,
+      "max": 0.8
+    },
+    "canvasStyle": {
+      "type": "select",
+      "title": "主画布 · 材质",
+      "description": "“毛玻璃”会在主题背景上叠加所选背景色；“透明”会完整露出背景效果。",
+      "default": "glass",
+      "options": [
+        { "value": "glass", "label": "毛玻璃遮罩" },
+        { "value": "transparent", "label": "完全透明" }
+      ]
+    },
+    "canvasOpacity": {
+      "type": "number",
+      "title": "主画布 · 毛玻璃遮罩不透明度",
+      "description": "仅在主画布材质为“毛玻璃遮罩”时生效。0 为完全露出背景，1 为主画布完全遮住背景；默认 0.34。",
+      "default": 0.34,
+      "min": 0,
+      "max": 1
+    },
+    "sidebarStyle": {
+      "type": "select",
+      "title": "侧栏 · 材质",
+      "default": "glass",
+      "options": [
+        { "value": "native", "label": "原生" },
+        { "value": "glass", "label": "毛玻璃" },
+        { "value": "transparent", "label": "透明" }
+      ]
+    },
+    "sidebarColor": {
+      "type": "string",
+      "title": "侧栏 · 颜色",
+      "description": "十六进制颜色；留空使用当前主题背景色。",
+      "default": ""
+    },
+    "sidebarOpacity": {
+      "type": "number",
+      "title": "侧栏 · 不透明度",
+      "description": "范围 0–1；“透明”材质最高按 0.35 显示，以保留基本可读性。",
+      "default": 0.6,
+      "min": 0,
+      "max": 1
+    },
+    "composerStyle": {
+      "type": "select",
+      "title": "输入框 · 材质",
+      "default": "glass",
+      "options": [
+        { "value": "native", "label": "原生" },
+        { "value": "glass", "label": "毛玻璃" },
+        { "value": "transparent", "label": "透明" }
+      ]
+    },
+    "composerColor": {
+      "type": "string",
+      "title": "输入框 · 颜色",
+      "description": "十六进制颜色；留空使用当前主题背景色。",
+      "default": ""
+    },
+    "composerOpacity": {
+      "type": "number",
+      "title": "输入框 · 不透明度",
+      "description": "范围 0–1；“透明”材质最高按 0.35 显示，以保留基本可读性。",
+      "default": 0.72,
+      "min": 0,
+      "max": 1
+    },
+    "blur": {
+      "type": "number",
+      "title": "材质 · 模糊强度",
+      "description": "控制侧栏和输入框的毛玻璃模糊强度。",
+      "default": 12,
+      "min": 0,
+      "max": 40
+    }
+  }
+}

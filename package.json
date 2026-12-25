@@ -1,0 +1,31 @@
+{
+  "name": "codex-pixel-appearance",
+  "version": "1.0.6",
+  "private": true,
+  "type": "module",
+  "description": "A Codex++ extension that ports the DSH pixel appearance themes to the Codex desktop interface.",
+  "license": "MIT",
+  "homepage": "https://github.com/phos9herus/codex-pixel-appearance#readme",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/phos9herus/codex-pixel-appearance.git"
+  },
+  "bugs": {
+    "url": "https://github.com/phos9herus/codex-pixel-appearance/issues"
+  },
+  "keywords": [
+    "codex",
+    "codex-plus-plus",
+    "appearance",
+    "theme",
+    "pixel-art"
+  ],
+  "scripts": {
+    "build": "node build.mjs",
+    "check": "node --check renderer.js && node --test",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
