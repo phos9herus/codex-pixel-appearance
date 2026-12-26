@@ -4,7 +4,7 @@
     "codexpp": 1
   },
   "name": "像素外观",
-  "version": "1.0.7",
+  "version": "1.0.8",
   "description": "把 DSH 像素外观主题迁移到 Codex：像素动画、响应光晕、静态背景、内容引导主题与界面材质。",
   "renderer": [
     "renderer.js"
@@ -44,7 +44,7 @@
     "palette": {
       "type": "select",
       "title": "主题 · 配色预设",
-      "description": "预设会覆盖自定义主色和背景色；需要手动配颜色时选择“自定义”。",
+      "description": "预设决定主色和默认背景；显式填写主题背景色时，该颜色会覆盖预设背景。",
       "default": "custom",
       "options": [
         {
@@ -85,8 +85,8 @@
     },
     "backgroundColor": {
       "type": "string",
-      "title": "主题 · 自定义背景色",
-      "description": "仅在配色预设为“自定义”时使用；留空会跟随 Codex 的深浅模式。",
+      "title": "主题 · 背景色",
+      "description": "填写十六进制颜色后会覆盖任何配色预设的背景色。留空时使用预设背景，预设也没有时跟随 Codex 深浅模式。",
       "default": ""
     },
     "animation": {

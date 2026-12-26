@@ -1,6 +1,6 @@
 {
   "name": "codex-pixel-appearance",
-  "version": "1.0.7",
+  "version": "1.0.8",
   "private": true,
   "type": "module",
   "description": "A Codex++ extension that ports the DSH pixel appearance themes to the Codex desktop interface.",

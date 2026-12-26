@@ -219,15 +219,8 @@ function pixelComponentFill(style, color, opacity, fallback) {
 function pixelResolveColors(config, dark) {
   const preset = PIXEL_PALETTE_PRESETS.find((item) => item.id === config.palette) || PIXEL_PALETTE_PRESETS.at(-1);
   const mainColor = preset.main || config.mainColor || "#4D6BFE";
-  let backgroundColor = preset.background;
+  let backgroundColor = config.backgroundColor || preset.background || "";
   let autoBackground = false;
-  if (backgroundColor === null || backgroundColor === "") {
-    if (config.palette === "auto") {
-      backgroundColor = "";
-    } else {
-      backgroundColor = config.backgroundColor;
-    }
-  }
   if (!backgroundColor) {
     backgroundColor = dark ? "#151517" : "#FFFFFF";
     autoBackground = true;

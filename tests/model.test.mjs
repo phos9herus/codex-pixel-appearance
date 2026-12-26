@@ -54,7 +54,7 @@ test("custom palette resolves the chosen colours", () => {
   assert.equal(effective.dark, true);
 });
 
-test("palette presets override custom colours and paper remains light", () => {
+test("explicit theme background overrides a palette while its main colour remains", () => {
   const config = model.pixelNormalizeConfig({
     palette: "paper",
     mainColor: "#112233",
@@ -62,8 +62,20 @@ test("palette presets override custom colours and paper remains light", () => {
   });
   const effective = model.pixelResolveAppearance(config, true);
   assert.equal(effective.mainColor, "#4338CA");
+  assert.equal(effective.backgroundColor, "#000000");
+  assert.equal(effective.dark, true);
+});
+
+test("an empty theme background falls back to the palette background", () => {
+  const config = model.pixelNormalizeConfig({
+    palette: "paper",
+    mainColor: "#112233",
+    backgroundColor: "",
+  });
+  const effective = model.pixelResolveAppearance(config, true);
+  assert.equal(effective.mainColor, "#4338CA");
   assert.equal(effective.backgroundColor, "#F7F4EC");
-  assert.equal(effective.dark, false);
+  assert.equal(effective.autoBackground, false);
 });
 
 test("generated CSS is scoped and keeps external image sources escaped", () => {
